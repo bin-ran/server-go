@@ -1,0 +1,18 @@
+[Unit]
+Description=Binran Server Service
+After=network-online.target postgresql.service redis.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/server-go
+ExecStart=/home/server-go/server-go -c /home/server-go/config.toml
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65535
+StandardOutput=append:/home/server-go/server.log
+StandardError=append:/home/server-go/server.log
+
+[Install]
+WantedBy=multi-user.target
